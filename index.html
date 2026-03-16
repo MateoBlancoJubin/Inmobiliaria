@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Altavista Propiedades | Inmobiliaria Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & VARIABLES ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #080808;
+      --dark:    #111118;
+      --dark2:   #1C1C28;
+      --gold:    #C9A84C;
+      --gold2:   #E8C96A;
+      --cream:   #F6F1E8;
+      --white:   #FAFAFA;
+      --gray:    #8A8A9A;
+      --border:  rgba(201,168,76,0.2);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Outfit', sans-serif;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ─── UTILITY ───────────────────────────────────────────────── */
+    .container { width: min(1180px, 92%); margin-inline: auto; }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--white);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .btn-primary:hover {
+      background: var(--gold2);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(201,168,76,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .gold-line {
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    /* ─── FADE-IN ANIMATION ─────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── NAVBAR ────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.4rem 0;
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(12px);
+      padding: 1rem 0;
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { margin-left: 1rem; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(8,8,8,0.85) 45%, rgba(8,8,8,0.35) 100%),
+        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-out forwards;
+    }
+    @keyframes heroZoom {
+      to { transform: scale(1); }
+    }
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 8rem;
+      padding-bottom: 5rem;
+      max-width: 700px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.4rem 1rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.8s 0.2s both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.9s 0.35s both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.9s 0.5s both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.9s 0.65s both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      animation: fadeUp 1s 1s both;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+    .hero-stats {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      display: flex;
+      background: rgba(12,12,18,0.85);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+    .hero-stat {
+      padding: 1.5rem 2.5rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ─── SERVICES ──────────────────────────────────────────────── */
+    #servicios {
+      padding: 8rem 0;
+      background: var(--dark);
+    }
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+    .services-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+    .service-card {
+      background: var(--dark2);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover { background: #22222E; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 48px; height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .service-card:hover .service-icon {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+    .service-num {
+      position: absolute;
+      top: 1.5rem; right: 1.8rem;
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+    }
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+    }
+    .service-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    /* ─── PROPIEDADES ───────────────────────────────────────────── */
+    #propiedades {
+      padding: 8rem 0;
+      background: var(--black);
+    }
+    .props-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .props-filter {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: transparent;
+      color: rgba(255,255,255,0.6);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+    .props-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .prop-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .prop-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .prop-img {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+    .prop-img img {
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+    .prop-card:hover .prop-img img { transform: scale(1.06); }
+    .prop-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+    }
+    .prop-badge.alquiler { background: var(--dark); color: var(--gold); border: 1px solid var(--gold); }
+    .prop-body { padding: 1.5rem; }
+    .prop-price {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .prop-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+    .prop-location {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .prop-features {
+      display: flex;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .prop-feat {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.55);
+    }
+    .prop-feat svg { opacity: 0.6; }
+
+    /* ─── ABOUT / PARALLAX ──────────────────────────────────────── */
+    #nosotros {
+      position: relative;
+      padding: 8rem 0;
+      overflow: hidden;
+    }
+    .about-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(8,8,8,0.97) 55%, rgba(8,8,8,0.6)),
+        url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&q=80') center/cover no-repeat;
+    }
+    .about-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-text .section-title { margin-bottom: 1.5rem; }
+    .about-text p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .about-text p:last-of-type { margin-bottom: 2rem; }
+    .about-numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .about-num {
+      padding: 1.8rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+    .about-num-val {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .about-num-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .about-awards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .award-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 2px;
+      transition: border-color var(--transition);
+    }
+    .award-item:hover { border-color: var(--gold); }
+    .award-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .award-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+    .award-sub {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ─── TESTIMONIOS ───────────────────────────────────────────── */
+    #testimonios {
+      padding: 8rem 0;
+      background: var(--dark);
+    }
+    .testi-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 3px;
+      padding: 2rem;
+      position: relative;
+      transition: border-color var(--transition);
+    }
+    .testi-card:hover { border-color: var(--border); }
+    .testi-quote {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: var(--gold);
+      opacity: 0.3;
+      line-height: 0.6;
+      margin-bottom: 1rem;
+    }
+    .testi-text {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .testi-role {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 0.8rem;
+    }
+    .stars span { color: var(--gold); font-size: 0.8rem; }
+
+    /* ─── CONTACT ───────────────────────────────────────────────── */
+    #contacto {
+      padding: 8rem 0;
+      background: var(--black);
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info .section-title { margin-bottom: 1.2rem; }
+    .contact-info > p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 0.2rem;
+    }
+    .contact-item-val {
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Form */
+    .contact-form {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 3px;
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 0.4rem;
+    }
+    .form-sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 2rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 2px;
+      padding: 0.8rem 1rem;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 300;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    .form-group select option { background: var(--dark2); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.04);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-submit {
+      width: 100%;
+      justify-content: center;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .form-success p { color: rgba(255,255,255,0.55); font-size: 0.88rem; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 4rem 0 2rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand p {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.83rem;
+      margin-top: 1rem;
+      max-width: 280px;
+      line-height: 1.8;
+    }
+    .footer-col h4 {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul a {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.3s;
+    }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+    }
+    .footer-copy span { color: var(--gold); }
+    .back-top {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .back-top:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid     { grid-template-columns: repeat(2, 1fr); }
+      .props-grid        { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid        { grid-template-columns: repeat(2, 1fr); }
+      .footer-top        { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .about-inner       { gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .services-header   { grid-template-columns: 1fr; gap: 1.5rem; }
+      .services-grid     { grid-template-columns: 1fr; }
+      .props-grid        { grid-template-columns: 1fr; }
+      .about-inner       { grid-template-columns: 1fr; gap: 3rem; }
+      .testi-grid        { grid-template-columns: 1fr; }
+      .contact-inner     { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top        { grid-template-columns: 1fr; }
+      .form-row          { grid-template-columns: 1fr; }
+      .hero-stats        { display: none; }
+      .hero-actions      { flex-direction: column; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .props-header      { flex-direction: column; align-items: flex-start; }
+      .about-numbers     { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .about-numbers { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════ NAVBAR -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">Alta<span>vista</span></a>
+      <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#propiedades">Propiedades</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#testimonios">Clientes</a></li>
+      </ul>
+      <a href="#contacto" class="btn btn-primary nav-cta">Contactar</a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#servicios"    onclick="closeMobile()">Servicios</a>
+    <a href="#propiedades"  onclick="closeMobile()">Propiedades</a>
+    <a href="#nosotros"     onclick="closeMobile()">Nosotros</a>
+    <a href="#testimonios"  onclick="closeMobile()">Clientes</a>
+    <a href="#contacto"     onclick="closeMobile()">Contacto</a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">Inmobiliaria Premium — Uruguay</div>
+        <h1 class="hero-title">
+          Tu próxima <em>propiedad ideal</em> te espera
+        </h1>
+        <p class="hero-desc">
+          Más de 15 años conectando familias con sus hogares. Ofrecemos compra, venta y alquiler de propiedades con asesoramiento personalizado en todo el país.
+        </p>
+        <div class="hero-actions">
+          <a href="#propiedades" class="btn btn-primary">
+            Ver propiedades
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#contacto" class="btn btn-outline">Hablar con un asesor</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="850">0</span>
+        <span class="hero-stat-label">Propiedades</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="1200">0</span>
+        <span class="hero-stat-label">Clientes felices</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="15">0</span>
+        <span class="hero-stat-label">Años de exp.</span>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <div class="services-header">
+        <div class="reveal">
+          <div class="tag">Nuestros servicios</div>
+          <h2 class="section-title">Todo lo que <em>necesitás</em><br>en un solo lugar</h2>
+        </div>
+        <p class="services-desc reveal reveal-delay-1">
+          Brindamos soluciones integrales para compradores, vendedores e inversores. Cada cliente recibe atención personalizada desde el primer contacto hasta la firma final.
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🏠</div>
+          <span class="service-num">01</span>
+          <h3 class="service-title">Compra & Venta</h3>
+          <p class="service-text">Asesoramiento experto en cada paso del proceso. Tasaciones precisas, gestión de documentación y negociación profesional.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🔑</div>
+          <span class="service-num">02</span>
+          <h3 class="service-title">Alquileres</h3>
+          <p class="service-text">Gestión completa de arrendamientos. Seleccionamos inquilinos, redactamos contratos y administramos cobros mensualmente.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">📊</div>
+          <span class="service-num">03</span>
+          <h3 class="service-title">Inversión</h3>
+          <p class="service-text">Análisis de rentabilidad y oportunidades de inversión. Carteras inmobiliarias diseñadas para maximizar tu retorno.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🏗️</div>
+          <span class="service-num">04</span>
+          <h3 class="service-title">Proyectos nuevos</h3>
+          <p class="service-text">Acceso exclusivo a desarrollos en pozo y proyectos de preventa con condiciones especiales para nuestros clientes.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">⚖️</div>
+          <span class="service-num">05</span>
+          <h3 class="service-title">Asesoría legal</h3>
+          <p class="service-text">Equipo de escribanos y abogados especializados para garantizar transacciones seguras y sin sorpresas.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">🌟</div>
+          <span class="service-num">06</span>
+          <h3 class="service-title">Propiedades Premium</h3>
+          <p class="service-text">Portafolio exclusivo de propiedades de alto valor en los barrios más cotizados del país. Discreción garantizada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ PROPIEDADES -->
+  <section id="propiedades">
+    <div class="container">
+      <div class="props-header">
+        <div>
+          <div class="tag reveal">Propiedades destacadas</div>
+          <h2 class="section-title reveal reveal-delay-1">Encontrá tu <em>hogar</em></h2>
+        </div>
+        <div class="props-filter reveal">
+          <button class="filter-btn active" onclick="filterProps(this,'all')">Todos</button>
+          <button class="filter-btn" onclick="filterProps(this,'venta')">Venta</button>
+          <button class="filter-btn" onclick="filterProps(this,'alquiler')">Alquiler</button>
+        </div>
+      </div>
+      <div class="props-grid" id="propsGrid">
+
+        <div class="prop-card reveal" data-type="venta">
+          <div class="prop-img">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" alt="Casa Pocitos" />
+            <span class="prop-badge">Venta</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">USD 285,000</div>
+            <div class="prop-name">Casa moderna en Pocitos</div>
+            <div class="prop-location">📍 Pocitos, Montevideo</div>
+            <div class="prop-features">
+              <span class="prop-feat">🛏 3 dorm.</span>
+              <span class="prop-feat">🚿 2 baños</span>
+              <span class="prop-feat">📐 180 m²</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-card reveal reveal-delay-1" data-type="alquiler">
+          <div class="prop-img">
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" alt="Apartamento Punta Carretas" />
+            <span class="prop-badge alquiler">Alquiler</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">USD 1,200 <small style="font-size:0.75rem;color:var(--gray)">/mes</small></div>
+            <div class="prop-name">Apto. luminoso en Punta Carretas</div>
+            <div class="prop-location">📍 Punta Carretas, Montevideo</div>
+            <div class="prop-features">
+              <span class="prop-feat">🛏 2 dorm.</span>
+              <span class="prop-feat">🚿 1 baño</span>
+              <span class="prop-feat">📐 85 m²</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-card reveal reveal-delay-2" data-type="venta">
+          <div class="prop-img">
+            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" alt="Chalet Carrasco" />
+            <span class="prop-badge">Venta</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">USD 520,000</div>
+            <div class="prop-name">Chalet premium en Carrasco</div>
+            <div class="prop-location">📍 Carrasco, Montevideo</div>
+            <div class="prop-features">
+              <span class="prop-feat">🛏 4 dorm.</span>
+              <span class="prop-feat">🚿 3 baños</span>
+              <span class="prop-feat">📐 320 m²</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-card reveal" data-type="alquiler">
+          <div class="prop-img">
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" alt="Estudio Ciudad Vieja" />
+            <span class="prop-badge alquiler">Alquiler</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">USD 650 <small style="font-size:0.75rem;color:var(--gray)">/mes</small></div>
+            <div class="prop-name">Estudio moderno en Ciudad Vieja</div>
+            <div class="prop-location">📍 Ciudad Vieja, Montevideo</div>
+            <div class="prop-features">
+              <span class="prop-feat">🛏 1 dorm.</span>
+              <span class="prop-feat">🚿 1 baño</span>
+              <span class="prop-feat">📐 42 m²</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-card reveal reveal-delay-1" data-type="venta">
+          <div class="prop-img">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Villa Punta del Este" />
+            <span class="prop-badge">Venta</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">USD 890,000</div>
+            <div class="prop-name">Villa exclusiva en Punta del Este</div>
+            <div class="prop-location">📍 Punta del Este, Maldonado</div>
+            <div class="prop-features">
+              <span class="prop-feat">🛏 5 dorm.</span>
+              <span class="prop-feat">🚿 4 baños</span>
+              <span class="prop-feat">📐 480 m²</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-card reveal reveal-delay-2" data-type="alquiler">
+          <div class="prop-img">
+            <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=600&q=80" alt="Penthouse Tres Cruces" />
+            <span class="prop-badge alquiler">Alquiler</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">USD 2,100 <small style="font-size:0.75rem;color:var(--gray)">/mes</small></div>
+            <div class="prop-name">Penthouse en Tres Cruces</div>
+            <div class="prop-location">📍 Tres Cruces, Montevideo</div>
+            <div class="prop-features">
+              <span class="prop-feat">🛏 3 dorm.</span>
+              <span class="prop-feat">🚿 2 baños</span>
+              <span class="prop-feat">📐 210 m²</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ NOSOTROS -->
+  <section id="nosotros">
+    <div class="about-bg"></div>
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-text reveal">
+          <div class="tag">Sobre Altavista</div>
+          <h2 class="section-title">Experiencia que <em>marca</em> la diferencia</h2>
+          <p>Somos una empresa familiar fundada en 2010 con la misión de hacer que cada transacción inmobiliaria sea simple, transparente y satisfactoria.</p>
+          <p>Nuestro equipo de más de 30 asesores especializados cubre todas las zonas del país, con presencia activa en Montevideo, Maldonado y Colonia.</p>
+          <a href="#contacto" class="btn btn-primary">Conocer más</a>
+          <div class="about-numbers" style="margin-top:2.5rem">
+            <div class="about-num">
+              <div class="about-num-val" data-count="850">0</div>
+              <div class="about-num-label">Propiedades activas</div>
+            </div>
+            <div class="about-num">
+              <div class="about-num-val" data-count="98">0</div>
+              <div class="about-num-label">% satisfacción</div>
+            </div>
+            <div class="about-num">
+              <div class="about-num-val" data-count="15">0</div>
+              <div class="about-num-label">Años de trayectoria</div>
+            </div>
+            <div class="about-num">
+              <div class="about-num-val" data-count="30">0</div>
+              <div class="about-num-label">Asesores expertos</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-awards reveal reveal-delay-2">
+          <div class="award-item">
+            <div class="award-icon">🏆</div>
+            <div>
+              <div class="award-title">Mejor inmobiliaria del año</div>
+              <div class="award-sub">Premio CCRUM — Cámara Inmobiliaria Uruguay, 2023</div>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">⭐</div>
+            <div>
+              <div class="award-title">Top 5 en satisfacción al cliente</div>
+              <div class="award-sub">Ranking Nacional de Real Estate, 2022</div>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">🌐</div>
+            <div>
+              <div class="award-title">Miembro certificado FIABCI</div>
+              <div class="award-sub">Federación Internacional Inmobiliaria</div>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">🔒</div>
+            <div>
+              <div class="award-title">Operador autorizado BHU</div>
+              <div class="award-sub">Banco Hipotecario del Uruguay</div>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">📱</div>
+            <div>
+              <div class="award-title">Innovación digital 2024</div>
+              <div class="award-sub">Tecnología al servicio del cliente</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ TESTIMONIOS -->
+  <section id="testimonios">
+    <div class="container">
+      <div class="testi-header">
+        <div class="tag reveal">Testimonios</div>
+        <h2 class="section-title reveal reveal-delay-1">Lo que dicen <em>nuestros clientes</em></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-quote">"</div>
+          <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="testi-text">El equipo de Altavista nos ayudó a encontrar el apartamento perfecto en tiempo récord. La atención fue impecable de principio a fin. No podríamos estar más contentos con el resultado.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MG</div>
+            <div>
+              <div class="testi-name">Marcela González</div>
+              <div class="testi-role">Compró en Pocitos, 2024</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-quote">"</div>
+          <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="testi-text">Vendí mi casa en menos de 30 días al precio que pedía. La tasación fue exacta y el acompañamiento legal fue fundamental. Altavista es sinónimo de profesionalismo.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RD</div>
+            <div>
+              <div class="testi-name">Roberto Dávila</div>
+              <div class="testi-role">Vendió en Carrasco, 2024</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-quote">"</div>
+          <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="testi-text">Invirtiendo en propiedades hace años, nunca había tenido una experiencia tan fluida. El análisis de rentabilidad que me entregaron fue muy detallado y acertado.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">LF</div>
+            <div>
+              <div class="testi-name">Laura Fernández</div>
+              <div class="testi-role">Inversora en Punta del Este, 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-info reveal">
+          <div class="tag">Contacto</div>
+          <h2 class="section-title">Hablemos sobre <em>tu propiedad</em></h2>
+          <p>Nuestros asesores están disponibles de lunes a sábado para atenderte y encontrar la mejor solución para tus necesidades.</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div>
+                <div class="contact-item-label">Dirección</div>
+                <div class="contact-item-val">Av. 18 de Julio 1234, Piso 3<br>Montevideo, Uruguay</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div>
+                <div class="contact-item-label">Teléfono</div>
+                <div class="contact-item-val">+598 2 900 1234</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-val">info@altavistapropiedades.com.uy</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕐</div>
+              <div>
+                <div class="contact-item-label">Horario</div>
+                <div class="contact-item-val">Lun – Vie: 9:00 – 18:00<br>Sáb: 10:00 – 14:00</div>
+              </div>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="Facebook">📘</a>
+            <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+            <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+          </div>
+        </div>
+
+        <div class="contact-form reveal reveal-delay-2">
+          <div id="formWrapper">
+            <div class="form-title">Consultanos ahora</div>
+            <p class="form-sub">Respondemos dentro de las 24 horas hábiles.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" placeholder="Tu nombre" />
+              </div>
+              <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" placeholder="Tu apellido" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="tu@email.com" />
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" placeholder="+598 09X XXX XXX" />
+              </div>
+            </div>
+            <div class="form-group form-row">
+              <div class="form-group" style="margin-bottom:0">
+                <label for="interes">Me interesa</label>
+                <select id="interes">
+                  <option value="" disabled selected>Seleccioná una opción</option>
+                  <option>Comprar una propiedad</option>
+                  <option>Vender mi propiedad</option>
+                  <option>Alquilar una propiedad</option>
+                  <option>Poner en alquiler</option>
+                  <option>Inversión inmobiliaria</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label for="presupuesto">Presupuesto</label>
+                <select id="presupuesto">
+                  <option value="" disabled selected>Rango aprox.</option>
+                  <option>Hasta USD 80,000</option>
+                  <option>USD 80,000 – 200,000</option>
+                  <option>USD 200,000 – 400,000</option>
+                  <option>USD 400,000 – 700,000</option>
+                  <option>Más de USD 700,000</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:1rem">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" placeholder="Contanos más sobre lo que buscás..."></textarea>
+            </div>
+            <button class="btn btn-primary form-submit" onclick="submitForm()">
+              Enviar consulta
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="form-success-icon">✅</div>
+            <h3>¡Mensaje enviado!</h3>
+            <p>Gracias por contactarnos. Un asesor se comunicará con vos dentro de las próximas 24 horas hábiles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo" style="font-family:var(--font-display);font-size:1.6rem;font-weight:600">
+            Alta<span style="color:var(--gold)">vista</span>
+          </div>
+          <p>Conectando personas con sus propiedades ideales en Uruguay desde 2010. Transparencia, profesionalismo y resultados.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#">Compra & Venta</a></li>
+            <li><a href="#">Alquileres</a></li>
+            <li><a href="#">Inversión</a></li>
+            <li><a href="#">Proyectos nuevos</a></li>
+            <li><a href="#">Asesoría legal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Zonas</h4>
+          <ul>
+            <li><a href="#">Montevideo</a></li>
+            <li><a href="#">Punta del Este</a></li>
+            <li><a href="#">Colonia</a></li>
+            <li><a href="#">Maldonado</a></li>
+            <li><a href="#">Interior</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#">Sobre nosotros</a></li>
+            <li><a href="#">Nuestro equipo</a></li>
+            <li><a href="#">Noticias</a></li>
+            <li><a href="#">Trabaja con nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © 2025 <span>Altavista Propiedades</span> — Todos los derechos reservados. Demo creada por <span>Mateo Blanco</span>
+        </p>
+        <div style="display:flex;align-items:center;gap:1.5rem">
+          <a href="#" style="font-size:0.72rem;color:rgba(255,255,255,0.25);transition:color 0.3s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Política de privacidad</a>
+          <a href="#" style="font-size:0.72rem;color:rgba(255,255,255,0.25);transition:color 0.3s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Términos de uso</a>
+          <div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════ JS -->
+  <script>
+    /* Navbar scroll */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* Hamburger menu */
+    const ham = document.getElementById('hamburger');
+    const mob = document.getElementById('mobileMenu');
+    ham.addEventListener('click', () => {
+      ham.classList.toggle('open');
+      mob.classList.toggle('open');
+      document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeMobile() {
+      ham.classList.remove('open');
+      mob.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* Scroll reveal */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* Counter animation */
+    function animateCounter(el) {
+      const target = +el.dataset.count;
+      const duration = 1800;
+      const start = performance.now();
+      const run = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target) + (el.closest('.hero-stat') ? (target > 100 ? '+' : '') : (target === 98 ? '%' : '+'));
+        if (progress < 1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    }
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCounter(e.target);
+          counterObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+    /* Property filter */
+    function filterProps(btn, type) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.prop-card').forEach(card => {
+        const show = type === 'all' || card.dataset.type === type;
+        card.style.display = show ? '' : 'none';
+      });
+    }
+
+    /* Form submit */
+    function submitForm() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const email  = document.getElementById('email').value.trim();
+      const interes = document.getElementById('interes').value;
+      if (!nombre || !email || !interes) {
+        alert('Por favor completá los campos requeridos: Nombre, Email e Interés.');
+        return;
+      }
+      document.getElementById('formWrapper').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+
+    /* Smooth scroll for anchor links */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
